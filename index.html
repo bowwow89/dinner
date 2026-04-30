@@ -130,7 +130,23 @@
       font-weight: 900;
       box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
       z-index: 2;
+      min-height: 0;
+      padding: 0;
+      line-height: 1.08;
       user-select: none;
+    }
+
+    .center small {
+      display: block;
+      margin-top: 5px;
+      font-size: .72rem;
+      line-height: 1;
+      opacity: .9;
+    }
+
+    .center:hover {
+      transform: translate(-50%, -50%);
+      filter: brightness(1.04);
     }
 
     .result {
@@ -230,6 +246,11 @@
       transform: none;
     }
 
+    .center:disabled {
+      transform: translate(-50%, -50%);
+    }
+
+
     .spin {
       grid-column: 1 / -1;
       min-height: 64px;
@@ -303,7 +324,7 @@
         <div class="wheel-wrap">
           <canvas id="wheel" width="900" height="900" aria-label="룰렛"></canvas>
           <div class="pointer" aria-hidden="true"></div>
-          <div class="center">오늘<br>저녁</div>
+          <button class="center" id="centerSpinBtn" type="button">오늘<br>저녁<small>누르세요</small></button>
         </div>
         <div class="result">
           <small>결과</small>
@@ -363,6 +384,7 @@
     const chipsEl = document.querySelector("#chips");
     const newMenuEl = document.querySelector("#newMenu");
     const spinBtn = document.querySelector("#spinBtn");
+    const centerSpinBtn = document.querySelector("#centerSpinBtn");
     const addBtn = document.querySelector("#addBtn");
     const resetBtn = document.querySelector("#resetBtn");
     const shuffleBtn = document.querySelector("#shuffleBtn");
@@ -552,6 +574,7 @@
 
     menusEl.addEventListener("input", syncFromText);
     spinBtn.addEventListener("click", spin);
+    centerSpinBtn.addEventListener("click", spin);
     addBtn.addEventListener("click", addMenu);
     resetBtn.addEventListener("click", () => {
       menus = [...defaultMenus];
